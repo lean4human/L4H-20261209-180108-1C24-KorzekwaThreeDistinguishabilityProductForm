@@ -24,6 +24,30 @@
           "value": "这个区域刻画哪些四结果概率分布能对应三个经典统计相同而可完美区分的量子编码。式 (30) 考察两个实参数能否表示所有这类分布。"
         }
       },
+      "review": {
+        "boundary_cases": "The diagonal coordinates may vanish and the matrices may be singular. Both endpoint values of each closed parameter interval are included.",
+        "correspondence": {
+          "conclusion": "The consequent is equality of p with the four weighted face centres at real parameters a,b in [0,1]. Their order is chosen once for the entire region.",
+          "correspondence": "The positive semidefinite matrices are Hermitian, so comparing the real parts of their diagonals enforces the full diagonal condition. Permuting coordinates preserves membership and permutes all centres, making the one global ordering equivalent to the source's fixed labelling.",
+          "definitions": "Definition 1 and Eq. (1) identify the common-diagonal region. Section II defines the classical version before Eq. (5) and perfect distinguishability after Eq. (12). The paragraph before Eq. (30) defines the four face centres.",
+          "hypotheses": "The antecedent is a normalized real four-vector admitting three complex, positive semidefinite, trace-one density matrices with that diagonal and orthogonal supports.",
+          "reviewer": "site-review-wJdzi_ql_d28IgIeS5rnVhxHICmtGe6JVuXh8HjDlJY",
+          "scope": "The target covers the region-to-product direction stated in the prose around Eq. (30). The exact-region reading of Fig. 2(c) adds the reverse direction, and Conjecture 9 asks about star-shapedness.",
+          "source_statement": "In arXiv:1812.09083v3 § III.B, p. 6, the sentence introducing Eq. (30) asserts that points belonging to A_4^3 have the displayed product structure with a,b in the closed unit interval."
+        },
+        "dependencies": "The frozen target uses Mathlib for real and complex arithmetic, matrices and finite permutations. The paper supplies the perfect-distinguishability criterion and the preferred-basis classical version.",
+        "domains": "Fin 4 indexes coordinates and matrix rows and columns. Fin 3 indexes the three states. The matrices are complex and their common diagonal and both parameters are real.",
+        "evidence": {
+          "audit_sha256": "e2c1fab64c58dd6ee5e9c595c0085c8da7f19ccf8c6e25432a8b519ade3518ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b4a0635dd1bd0abf786059c895fd5436d60eb297c49c401a4f2e83e49d1b01ea"
+        },
+        "nonvacuity": "The uniform diagonal is realized by three orthogonal Fourier columns and is represented by a=b=1/2 for every order. The hypotheses admit actual density matrices with trace one.",
+        "preparer": "site-publication-087e27ddc73659ac6353197d76407b55198fd736",
+        "reviewer": "site-review-wJdzi_ql_d28IgIeS5rnVhxHICmtGe6JVuXh8HjDlJY",
+        "source_sha256": "d0b00eaa8379a66735b4eb7544b513225fe1d35de336e0eb3813db732b701d79",
+        "target_digest": "11c18b97cc0bde2c86538c5e770307de79025b92dbe9a42c6c01c336a1eccbd1"
+      },
       "source": {
         "authors": [
           "Kamil Korzekwa",
@@ -37,7 +61,7 @@
         "revision": "087e27ddc73659ac6353197d76407b55198fd736",
         "sha256": "d0b00eaa8379a66735b4eb7544b513225fe1d35de336e0eb3813db732b701d79"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11c18b97cc0bde2c86538c5e770307de79025b92dbe9a42c6c01c336a1eccbd1"
     }
   }
