@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180108-1C24-KorzekwaThreeDistinguishabilityProductForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal A_4^3$ be the set of probability vectors that occur as the common diagonal, in a fixed orthonormal basis of $\\mathbb C^4$, of three perfectly distinguishable quantum states. For $j=1,\\ldots,4$, let $f^j$ be the face centre whose $j$-th coordinate is zero and whose other coordinates are $1/3$.\n\nIs there a single permutation $\\sigma$ of the four face centres such that for every $p\\in\\mathcal A_4^3$ there exist $a,b\\in[0,1]$ with\n\n$$p=ab f^{\\sigma(1)}+a(1-b) f^{\\sigma(2)}+(1-a)b f^{\\sigma(3)}+(1-a)(1-b) f^{\\sigma(4)}.$$",
+          "title": "Korzekwa et al.’s product-form conjecture for three-distinguishability in dimension four",
+          "value": "The region records which four-outcome probability distributions permit three perfectly distinguishable encodings with identical classical statistics. Eq. (30) asks whether two real parameters suffice to represent all such distributions."
+        },
+        "zh": {
+          "statement": "固定 $\\mathbb C^4$ 的一组标准正交基。令 $\\mathcal A_4^3$ 为所有能作为三个可完美区分的量子态在该基下的共同对角线的概率向量。对 $j=1,\\ldots,4$，令 $f^j$ 为第 $j$ 个坐标为零、其余坐标均为 $1/3$ 的面心。\n\n是否存在一种统一的面心排列 $\\sigma$，使每个 $p\\in\\mathcal A_4^3$ 都有相应的 $a,b\\in[0,1]$ 满足\n\n$$p=ab f^{\\sigma(1)}+a(1-b) f^{\\sigma(2)}+(1-a)b f^{\\sigma(3)}+(1-a)(1-b) f^{\\sigma(4)}.$$",
+          "title": "Korzekwa 等人关于四维三态可区分区域的乘积形式猜想",
+          "value": "这个区域刻画哪些四结果概率分布能对应三个经典统计相同而可完美区分的量子编码。式 (30) 考察两个实参数能否表示所有这类分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kamil Korzekwa",
+          "Stanisław Czachórski",
+          "Zbigniew Puchała",
+          "Karol Życzkowski"
+        ],
+        "locator": "arXiv:1812.09083v3, § III.B, p. 6, Eq. (30), in the paragraph beginning “Moreover, based on numerical evidence”. See also Fig. 2(c), p. 7, and Appendix C.3, p. 20.",
+        "path": "README.md",
+        "prior_credit": "Korzekwa, Czachórski, Puchała and Życzkowski proposed Eq. (30) based on numerical evidence. TrureTuring’s D5.S3.Quantum.Measurements.ThreeDistinguishabilityProductRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves that no single labelling of the face centres makes the product family contain the region.",
+        "revision": "087e27ddc73659ac6353197d76407b55198fd736",
+        "sha256": "d0b00eaa8379a66735b4eb7544b513225fe1d35de336e0eb3813db732b701d79"
+      },
+      "state": "preparing",
+      "target_digest": "11c18b97cc0bde2c86538c5e770307de79025b92dbe9a42c6c01c336a1eccbd1"
+    }
+  }
 }
