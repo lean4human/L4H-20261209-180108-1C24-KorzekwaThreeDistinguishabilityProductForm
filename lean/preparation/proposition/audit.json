@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nonnegativity permits zero coordinates, so the ambient simplex contains points on faces and edges whenever the other region conditions hold.",
+      "clause": "probability-simplex",
+      "conclusion": "These are membership conditions for the antecedent of the Eq. (30) inclusion. The claimed product representation is a separate consequent.",
+      "definitions": "The real nonnegative coordinates of total mass one express membership in the probability simplex Delta_4 used by Definition 1.",
+      "dependencies": "Finite summation over Fin 4 and the real order from Mathlib implement the simplex. The paper's definition uses the same normalization.",
+      "hypotheses": "The two comparisons are conjuncts of region membership and apply to the same vector as the subsequent common-diagonal witness.",
+      "nonvacuity": "The uniform vector of length four satisfies both simplex conditions and is an admissible common diagonal, as the centre in Appendix C.1 illustrates.",
+      "quantifiers": "Every coordinate of the four-component real vector is checked for nonnegativity, and the sum runs over the entire four-element index type.",
+      "scope_and_credit": "The simplex is the authors' Definition 1 specialized to dimension four. The normalization and coordinate test give its explicit Lean form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness admits singular states, including rank-one projectors. Trace one keeps every witness state nonzero.",
+      "clause": "three-density-witnesses",
+      "conclusion": "Definition 1 admits p when a triple of this kind witnesses membership. The inclusion in Eq. (30) is conditioned on such a witness.",
+      "definitions": "A state is represented by a complex four-by-four positive semidefinite matrix of trace one in the chosen orthonormal basis of C^4.",
+      "dependencies": "Lean uses Mathlib's complex matrix positive-semidefinite predicate and trace. The chosen basis is already represented by the matrix indices.",
+      "hypotheses": "The three matrices satisfy the density conditions together with the pairwise zero products and common diagonal specified in the following conjuncts.",
+      "nonvacuity": "At a uniform diagonal the paper's Fourier setting yields orthogonal pure states, whose rank-one projectors give admissible density witnesses.",
+      "quantifiers": "For each member p the existential supplies one family indexed by Fin 3, and positivity and unit trace hold for every state of that family.",
+      "scope_and_credit": "Definition 1 and Section II define quantum states and the preferred basis. The registration specializes their state problem to M = 3 and d = 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Support orthogonality is defined for singular and mixed states. At i = j the premise of the implication is false.",
+      "clause": "perfect-distinguishability",
+      "conclusion": "The Lean conjunct expresses the exact support criterion for perfect joint distinguishability given after Eq. (12).",
+      "definitions": "For Hermitian A and B one has inner(Au, Bv) = inner(u, ABv). Thus zero product is equivalent to orthogonality of ranges, the finite-dimensional supports.",
+      "dependencies": "This translation uses finite-dimensional matrix multiplication and the Hermitian property of the density witnesses, with the source criterion after Eq. (12).",
+      "hypotheses": "Positive semidefiniteness gives the Hermitian property for each state. The comparison i ≠ j applies only between distinct states.",
+      "nonvacuity": "Projectors onto any three distinct columns of the four-dimensional Fourier matrix have pairwise zero products and share the uniform diagonal.",
+      "quantifiers": "The zero-product condition ranges over every ordered pair i, j of distinct indices in the same three-state witness.",
+      "scope_and_credit": "The paper supplies the operational criterion in Section II, p. 4. The frozen target uses its matrix form for the three states under review.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity applies without alteration when a coordinate of p vanishes. The chosen basis is the same for every state in the witness.",
+      "clause": "common-diagonal",
+      "conclusion": "The equality requires each of the three classical versions to be p in every coordinate, implementing the common classical version of Definition 1.",
+      "definitions": "The classical version is the diagonal in the preferred basis, as in Eq. (1) and the paragraph introducing Eq. (5). Matrix.diag reads that coordinate.",
+      "dependencies": "Mathlib's Matrix.diag and Complex.re recover the real diagonal of a Hermitian complex matrix. The source uses the preferred-basis diagonal.",
+      "hypotheses": "The matrices are positive semidefinite, hence Hermitian with real diagonal entries. Taking their real parts preserves the required identities.",
+      "nonvacuity": "The common uniform diagonal of three orthogonal Fourier projectors gives the same positive real entry at every state and coordinate index.",
+      "quantifiers": "Every one of the three states is checked at each of the four basis coordinates against the same probability vector p.",
+      "scope_and_credit": "The authors' Eq. (1) and Section II supply the diagonal convention. The representation in Lean follows that convention on the complex four-dimensional system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each centre has one vanishing coordinate on the boundary of the probability simplex. Every remaining coordinate is one third.",
+      "clause": "face-centres",
+      "conclusion": "The definition produces exactly the four face centres used as coefficient vectors in Eq. (30), indexed by their zero positions.",
+      "definitions": "The face opposite coordinate j has centre with zero at j and one third at each other coordinate, as for the four permutations of the paper's first centre.",
+      "dependencies": "The finite test k = j and real division by three produce the four centres. Coordinate permutation preserves this construction.",
+      "hypotheses": "The formula is fixed in dimension four. To align with the paper's fixed labels, the outer permutation orders the four distinct centres.",
+      "nonvacuity": "The four choices of j produce four distinct normalized real vectors. The paper's first centre occurs when j is the fourth coordinate.",
+      "quantifiers": "Each centre label j in Fin 4 defines the value at every coordinate k of one common four-component vector.",
+      "scope_and_credit": "The paper calls (1,1,1,0)/3 its first centre. The formalization uses zero-position indexing and explicitly accounts for the relabelling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All vectors in the region are quantified over, including any admissible boundary points. The order remains global at such points.",
+      "clause": "common-permutation-and-inclusion",
+      "conclusion": "The target asserts containment of the admissible region in one ordered Eq. (30) family. Coordinate permutation invariance makes the choice of fixed order immaterial to this inclusion.",
+      "definitions": "The ordered product family is formed from the face-centre function composed with σ. Any two centre orders are related by a single permutation of coordinates.",
+      "dependencies": "Permutation conjugation preserves trace, positive semidefiniteness and zero products. It also permutes diagonal entries and the four face centres together.",
+      "hypotheses": "The premise for a given p is precisely the region predicate. Conjugating all three matrices by the same permutation matrix preserves that predicate while permuting p.",
+      "nonvacuity": "The admissible region contains the uniform distribution and Fin 4 has an identity permutation, so the claim tests genuine containment for a nonempty region and an available order.",
+      "quantifiers": "One permutation σ is chosen before the universal quantifier over p. For every p with an admissibility witness, the two real coefficients may be chosen afresh.",
+      "scope_and_credit": "The necessary direction comes from § III.B, Eq. (30). Fig. 2(c) and Appendix C suggest exactness, which introduces a second containment beyond the frozen assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A parameter may be zero or one. The corresponding pair of product coefficients may vanish, including at the corners of the parameter square.",
+      "clause": "closed-parameter-intervals",
+      "conclusion": "Any representation required by the target has a witness pair in the full closed real square [0,1] × [0,1].",
+      "definitions": "The inequalities 0 ≤ a, a ≤ 1, 0 ≤ b and b ≤ 1 encode the two closed unit intervals in the text immediately following Eq. (30).",
+      "dependencies": "The bounds use the ordinary real order. The coefficients in the subsequent equality use the same real variables and the operation of real scalar multiplication.",
+      "hypotheses": "Both bounds apply to each parameter, and all four bounds must hold for the same parameter pair used in the vector equality.",
+      "nonvacuity": "Taking both parameters equal to one half gives the average of the four centres and represents the admissible uniform distribution.",
+      "quantifiers": "For the chosen ordering and current admissible vector p, the Lean existential binds two real scalars a and b.",
+      "scope_and_credit": "The closed parameter domains are part of the authors' conjecture on p. 6. The target uses the same domains for every required representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality remains a vector equality at the closed-square endpoints. The weights are nonnegative and sum to one throughout the square.",
+      "clause": "product-vector-equality",
+      "conclusion": "The four scalar-vector terms sum to p with the term order and multiplicative factors of Eq. (30). The shift from labels 1–4 to Fin 4 labels 0–3 preserves term order.",
+      "definitions": "The scalar weights on the ordered centres are ab, a(1-b), (1-a)b and (1-a)(1-b), with Lean using pointwise vector addition and scalar multiplication.",
+      "dependencies": "The equality uses real scalar multiplication on finite functions. It depends on the centre definition and shared permutation in the frozen target.",
+      "hypotheses": "The displayed equality is conjoined with both closed-interval requirements. It uses the ordered centres already supplied by the outer permutation.",
+      "nonvacuity": "At a = b = 1/2 every scalar weight equals one quarter, giving the uniform diagonal regardless of the ordering.",
+      "quantifiers": "The equality is required for each admissible p at the two existentially chosen parameters. Each equality of vectors covers every coordinate.",
+      "scope_and_credit": "This is the authors' four-term ansatz in Eq. (30). The later TrureTuring refutation is cited as a separate result concerning the full necessity claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b4a0635dd1bd0abf786059c895fd5436d60eb297c49c401a4f2e83e49d1b01ea",
+  "repository": "lean4human/L4H-20261209-180108-1C24-KorzekwaThreeDistinguishabilityProductForm",
+  "reviewer_operation": "site-review-wJdzi_ql_d28IgIeS5rnVhxHICmtGe6JVuXh8HjDlJY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full frozen statement and assumptions against Definition 1 and Eq. (1) on p. 1, the diagonal convention and support criterion on pp. 3–4, and the introducing sentence, ordered coefficients and parameter bounds of Eq. (30) on p. 6. Each condition has a literal README excerpt and a literal Lean fragment. The outer common permutation preserves the source's fixed-order reading by coordinate symmetry. Fig. 2(c), Appendix C.3 and Fig. 8 supply context for the exact-region interpretation, whose additional reverse containment is a distinct obligation. The four original authors proposed the conjecture on numerical evidence, and the fixed TrureTuring result supplies its later disproof.",
+  "source_digest": "d0b00eaa8379a66735b4eb7544b513225fe1d35de336e0eb3813db732b701d79",
+  "target_id": "proposition"
+}
