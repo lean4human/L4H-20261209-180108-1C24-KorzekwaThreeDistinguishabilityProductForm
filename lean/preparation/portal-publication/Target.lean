@@ -11,7 +11,7 @@ def korzekwaThreeDistinguishabilityInRegion (p : Fin 4 → ℝ) : Prop :=
       ∀ i k, (Matrix.diag (ρ i) k).re = p k
 
 /-- The centre of the face opposite coordinate `j` in the probability simplex. -/
-def korzekwaThreeDistinguishabilityFaceCentre (j k : Fin 4) : ℝ :=
+noncomputable def korzekwaThreeDistinguishabilityFaceCentre (j k : Fin 4) : ℝ :=
   if k = j then 0 else 1 / 3
 
 /-- The representation from Eq. (30) for an ordered family of face centres. -/
