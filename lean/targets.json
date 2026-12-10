@@ -34,11 +34,11 @@
         "locator": "arXiv:1812.09083v3, § III.B, p. 6, Eq. (30), in the paragraph beginning “Moreover, based on numerical evidence”. See also Fig. 2(c), p. 7, and Appendix C.3, p. 20.",
         "path": "README.md",
         "prior_credit": "Korzekwa, Czachórski, Puchała and Życzkowski proposed Eq. (30) based on numerical evidence. TrureTuring’s D5.S3.Quantum.Measurements.ThreeDistinguishabilityProductRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves that no single labelling of the face centres makes the product family contain the region.",
-        "revision": "087e27ddc73659ac6353197d76407b55198fd736",
-        "sha256": "d0b00eaa8379a66735b4eb7544b513225fe1d35de336e0eb3813db732b701d79"
+        "revision": "f987b828d6e0438c6ca83f7920330bd85551e71f",
+        "sha256": "5d68d9a5b1728b3a8290b174adbe70ef39d6fb3f76167bc182c64faca21a7fd3"
       },
       "state": "preparing",
-      "target_digest": "11c18b97cc0bde2c86538c5e770307de79025b92dbe9a42c6c01c336a1eccbd1"
+      "target_digest": "1a0cf4fc1caa0c4b9e55ac799d8e97467952b25a63a4cb41d8997074cb129f7a"
     }
   }
 }
