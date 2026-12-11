@@ -20,11 +20,13 @@ A probability vector has real entries $p_k\ge 0$ and $\sum_{k=1}^4p_k=1$. Each s
 
 Authors: Kamil Korzekwa, Stanisław Czachórski, Zbigniew Puchała, Karol Życzkowski
 
-Location: arXiv:1812.09083v3, § III.B, p. 6, Eq. (30), in the paragraph beginning “Moreover, based on numerical evidence”. See also Fig. 2(c), p. 7, and Appendix C.3, p. 20.
+Location: arXiv:1812.09083v3, § III.B, p. 6, Eq. (30), in the paragraph beginning “Moreover, based on numerical evidence”. See also Fig. 2(c), p. 7, and Appendix C.3, p. 20. The edge-membership result after Eq. (35), p. 7, and Appendix C.1, pp. 18–19, give the written refutation.
 
-Korzekwa, Czachórski, Puchała and Życzkowski proposed Eq. (30) based on numerical evidence. TrureTuring’s D5.S3.Quantum.Measurements.ThreeDistinguishabilityProductRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves that no single labelling of the face centres makes the product family contain the region.
+Registration kind: `written-result`
 
-Previous manuscript commit: `087e27ddc73659ac6353197d76407b55198fd736`
+Korzekwa, Czachórski, Puchała and Życzkowski proposed Eq. (30) based on numerical evidence. Their edge-membership result after Eq. (35) on page 7, also supported by Appendix C.1, directly implies the refutation of the fixed-labelling necessity claim. Trureturing’s D5.S3.Quantum.Measurements.ThreeDistinguishabilityProductRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 formalizes the refutation with one point that excludes every fixed labelling.
+
+Previous manuscript commit: `f987b828d6e0438c6ca83f7920330bd85551e71f`
 
 ## 中文题面
 
