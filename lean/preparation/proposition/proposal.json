@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A probability vector has real entries $p_k\\ge 0$ and $\\sum_{k=1}^4p_k=1$.",
+      "id": "probability-vector",
+      "lean_fragment": "((∀ k, 0 ≤ p k) ∧ ∑ k, p k = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each state is a positive semidefinite complex $4\\times 4$ density matrix $\\rho_i$ of trace one, with no rank restriction.",
+      "id": "density-matrices",
+      "lean_fragment": "∃ ρ : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ,\n      (∀ i, (ρ i).PosSemidef ∧ Matrix.trace (ρ i) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Perfect distinguishability means that the three supports are pairwise orthogonal, equivalently $\\rho_i\\rho_j=0$ for all $i\\ne j$.",
+      "id": "orthogonal-supports",
+      "lean_fragment": "(∀ i j, i ≠ j → ρ i * ρ j = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The common diagonal condition is $(\\rho_i)_{kk}=p_k$ for every $i,k$.",
+      "id": "common-diagonal",
+      "lean_fragment": "∀ i k, (Matrix.diag (ρ i) k).re = p k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j=1,\\ldots,4$, let $f^j$ be the face centre whose $j$-th coordinate is zero and whose other coordinates are $1/3$.",
+      "id": "face-centres",
+      "lean_fragment": "noncomputable def korzekwaThreeDistinguishabilityFaceCentre (j k : Fin 4) : ℝ :=\n  if k = j then 0 else 1 / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a single permutation $\\sigma$ of the four face centres such that for every $p\\in\\mathcal A_4^3$ there exist $a,b\\in[0,1]$ with",
+      "id": "single-permutation",
+      "lean_fragment": "∃ σ : Equiv.Perm (Fin 4), ∀ p, korzekwaThreeDistinguishabilityInRegion p →\n    korzekwaThreeDistinguishabilityProductForm\n      (fun i => korzekwaThreeDistinguishabilityFaceCentre (σ i)) p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p=ab f^{\\sigma(1)}+a(1-b) f^{\\sigma(2)}+(1-a)b f^{\\sigma(3)}+(1-a)(1-b) f^{\\sigma(4)}.$$",
+      "id": "closed-interval-product-form",
+      "lean_fragment": "∃ a b : ℝ, 0 ≤ a ∧ a ≤ 1 ∧ 0 ≤ b ∧ b ≤ 1 ∧\n    p = (a * b) • f 0 + (a * (1 - b)) • f 1 +\n      ((1 - a) * b) • f 2 + ((1 - a) * (1 - b)) • f 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9bbad5be782504a08bbb2f3c32c0f3001d83c2ca",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition makes the necessity claim precise by choosing one ordering for the entire region and recording all density-matrix conditions and both closed parameter intervals.",
+      "credit": "Korzekwa, Czachórski, Puchała and Życzkowski proposed Eq. (30) on numerical evidence. Their edge-membership result after Eq. (35) on page 7, supported by Appendix C.1, directly implies the refutation for every fixed ordering. The pinned Trureturing result formalizes a refutation with one witness for all orderings.",
+      "motivation": "Perfectly distinguishable quantum states can produce the same classical distribution in a fixed basis. Equation (30) asks whether two real parameters cover every four-outcome distribution shared by three such states.",
+      "statement": "Let $\\mathcal A_4^3$ be the set of probability vectors that occur as the common diagonal, in a fixed orthonormal basis of $\\mathbb C^4$, of three perfectly distinguishable quantum states. For $j=1,\\ldots,4$, let $f^j$ be the face centre whose $j$-th coordinate is zero and whose other coordinates are $1/3$.\n\nIs there a single permutation $\\sigma$ of the four face centres such that for every $p\\in\\mathcal A_4^3$ there exist $a,b\\in[0,1]$ with\n\n$$p=ab f^{\\sigma(1)}+a(1-b) f^{\\sigma(2)}+(1-a)b f^{\\sigma(3)}+(1-a)(1-b) f^{\\sigma(4)}.$$",
+      "title": "Korzekwa et al.’s product-form conjecture for three-distinguishability in dimension four"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确形式化式 (30) 的必要性方向，对整个区域使用同一个面心排列，并保留全部密度矩阵条件及两个实参数的闭区间限制。",
+      "credit": "Korzekwa、Czachórski、Puchała 与 Życzkowski 根据数值证据提出式 (30)。他们在第 7 页式 (35) 后给出的全棱归属结论直接否证每种固定排列，附录 C.1 也给出支持。固定版本的 Trureturing 声明用同一个反例形式化否证所有排列。",
+      "motivation": "可完美区分的量子态在固定基下可以产生相同的经典概率分布。式 (30) 考察能否用两个实参数表示三个这类量子态所能共有的全部四结果分布。",
+      "statement": "固定 $\\mathbb C^4$ 的一组标准正交基。令 $\\mathcal A_4^3$ 为所有能作为三个可完美区分的量子态在该基下的共同对角线的概率向量。对 $j=1,\\ldots,4$，令 $f^j$ 为第 $j$ 个坐标为零、其余坐标均为 $1/3$ 的面心。\n\n是否存在一种统一的面心排列 $\\sigma$，使每个 $p\\in\\mathcal A_4^3$ 都有相应的 $a,b\\in[0,1]$ 满足\n\n$$p=ab f^{\\sigma(1)}+a(1-b) f^{\\sigma(2)}+(1-a)b f^{\\sigma(3)}+(1-a)(1-b) f^{\\sigma(4)}.$$",
+      "title": "Korzekwa 等人关于四维三态可区分区域的乘积形式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180108-1C24-KorzekwaThreeDistinguishabilityProductForm",
+  "review_scope": {
+    "boundary_cases": "The simplex and parameter intervals include their boundaries. The density matrices may be singular. The universal point quantifier includes every edge of the bounding tetrahedron, including the midpoints used in the written refutation.",
+    "correspondence": {
+      "conclusion": "For one common ordering of the four face centres, every point in the region is required to admit the four ordered coefficients of Eq. (30) from two parameters in the closed unit interval.",
+      "correspondence": "The manuscript and Lean index each centre by its zero coordinate, as in Fig. 2(a). Permuting the four basis coordinates permutes these centres and preserves region membership by simultaneous permutation conjugation. Hence the fixed ordering used by the paper and existence of one ordering for the entire region give equivalent necessity assertions.",
+      "definitions": "§ I, pp. 1–2, Eq. (1) and Definition 1. § II, p. 3, density operators and the classical diagonal before Eq. (5), and p. 4, the pairwise orthogonal-support criterion after Eq. (12).",
+      "hypotheses": "In dimension four, the region requires three positive semidefinite complex trace-one matrices that have pairwise zero products and the same probability vector as their diagonal in one fixed basis. The matrices have arbitrary rank.",
+      "reviewer": "site-review-Gvb7rIy13095DIN-Yt1xHLnnnfKiLMersF4pBO65lvY",
+      "scope": "The frozen proposition states the necessity inclusion of the region in the product image. The reverse inclusion associated with Fig. 2(c) and Appendix C is a separately recorded question. The authors’ edge result supplies the written refutation of necessity.",
+      "source_statement": "§ III.B, p. 6, Eq. (30), archived text lines 431–456. The paper proposes the inclusion from the region into the product family on numerical evidence."
+    },
+    "dependencies": "The frozen proposition uses Mathlib and its real order, finite sums, complex positive semidefiniteness, trace, matrix multiplication, diagonal and pointwise vector operations. The face-centre definition uses real division under the noncomputable modifier. The pinned Trureturing declaration supplies the separate formal refutation.",
+    "domains": "Distributions are real functions on four indices. A witness consists of three complex four-by-four density matrices. The two real parameters each range over the entire closed unit interval.",
+    "nonvacuity": "Three orthogonal Fourier columns in dimension four yield the uniform distribution. Fourier columns on any three-coordinate support yield the corresponding face centre. The application after Eq. (35) gives witnesses along every tetrahedral edge.",
+    "preparer": "site-publication-9bbad5be782504a08bbb2f3c32c0f3001d83c2ca",
+    "reviewer": "site-review-Gvb7rIy13095DIN-Yt1xHLnnnfKiLMersF4pBO65lvY",
+    "source_sha256": "f6434d433f4e42036839401342080b4ff59034444882909e913f337a0e2ca539",
+    "target_digest": "1a0cf4fc1caa0c4b9e55ac799d8e97467952b25a63a4cb41d8997074cb129f7a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kamil Korzekwa",
+      "Stanisław Czachórski",
+      "Zbigniew Puchała",
+      "Karol Życzkowski"
+    ],
+    "locator": "arXiv:1812.09083v3, § III.B, p. 6, Eq. (30), in the paragraph beginning “Moreover, based on numerical evidence”. See also Fig. 2(c), p. 7, and Appendix C.3, p. 20. The edge-membership result after Eq. (35), p. 7, and Appendix C.1, pp. 18–19, give the written refutation.",
+    "path": "README.md",
+    "prior_credit": "Korzekwa, Czachórski, Puchała and Życzkowski proposed Eq. (30) based on numerical evidence. Their edge-membership result after Eq. (35) on page 7, also supported by Appendix C.1, directly implies the refutation of the fixed-labelling necessity claim. Trureturing’s D5.S3.Quantum.Measurements.ThreeDistinguishabilityProductRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 formalizes the refutation with one point that excludes every fixed labelling.",
+    "revision": "9bbad5be782504a08bbb2f3c32c0f3001d83c2ca",
+    "sha256": "f6434d433f4e42036839401342080b4ff59034444882909e913f337a0e2ca539"
+  },
+  "source_digest": "f6434d433f4e42036839401342080b4ff59034444882909e913f337a0e2ca539",
+  "sources": {
+    "README.md": {
+      "sha256": "f6434d433f4e42036839401342080b4ff59034444882909e913f337a0e2ca539"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\n/-- The common classical versions of three perfectly distinguishable states on `ℂ⁴`. -/\ndef korzekwaThreeDistinguishabilityInRegion (p : Fin 4 → ℝ) : Prop :=\n  ((∀ k, 0 ≤ p k) ∧ ∑ k, p k = 1) ∧\n    ∃ ρ : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ,\n      (∀ i, (ρ i).PosSemidef ∧ Matrix.trace (ρ i) = 1) ∧\n      (∀ i j, i ≠ j → ρ i * ρ j = 0) ∧\n      ∀ i k, (Matrix.diag (ρ i) k).re = p k\n\n/-- The centre of the face opposite coordinate `j` in the probability simplex. -/\nnoncomputable def korzekwaThreeDistinguishabilityFaceCentre (j k : Fin 4) : ℝ :=\n  if k = j then 0 else 1 / 3\n\n/-- The representation from Eq. (30) for an ordered family of face centres. -/\ndef korzekwaThreeDistinguishabilityProductForm\n    (f : Fin 4 → Fin 4 → ℝ) (p : Fin 4 → ℝ) : Prop :=\n  ∃ a b : ℝ, 0 ≤ a ∧ a ≤ 1 ∧ 0 ≤ b ∧ b ≤ 1 ∧\n    p = (a * b) • f 0 + (a * (1 - b)) • f 1 +\n      ((1 - a) * b) • f 2 + ((1 - a) * (1 - b)) • f 3\n\n/-- The conjectured inclusion of the three-distinguishability region in the Eq. (30) family. -/\ndef wishpool_target_prop : Prop :=\n  ∃ σ : Equiv.Perm (Fin 4), ∀ p, korzekwaThreeDistinguishabilityInRegion p →\n    korzekwaThreeDistinguishabilityProductForm\n      (fun i => korzekwaThreeDistinguishabilityFaceCentre (σ i)) p\n",
+    "state": "preparing",
+    "target_digest": "1a0cf4fc1caa0c4b9e55ac799d8e97467952b25a63a4cb41d8997074cb129f7a"
+  },
+  "target_id": "proposition"
+}

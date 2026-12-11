@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The weak nonnegativity inequality includes zero coordinates and all simplex boundary points satisfying the other conditions.",
+      "clause": "probability-vector",
+      "conclusion": "Every admitted p has four nonnegative coordinates and total mass one, as in Definition 1.",
+      "definitions": "A point is a real-valued function on Fin 4 with the usual probability simplex inequalities and normalization.",
+      "dependencies": "BigOperators interprets the sum over the four elements of Fin 4, and real order interprets nonnegativity.",
+      "hypotheses": "Both simplex conditions are conjuncts of region membership alongside the existence of the density matrices.",
+      "nonvacuity": "The constant one-quarter vector satisfies these simplex constraints and occurs in the distinguishability region.",
+      "quantifiers": "Each coordinate k ranges over exactly four indices and the equality gives one constraint on their total.",
+      "scope_and_credit": "Equation (1) and Definition 1 in § I identify the probability simplex. The frozen problem specializes it to four coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues and mixed states are permitted, with trace one ensuring that every state is nonzero.",
+      "clause": "density-matrices",
+      "conclusion": "The witness consists of density operators on the four-dimensional Hilbert space used in the source.",
+      "definitions": "The family consists of complex four-by-four matrices with Mathlib positive semidefiniteness and complex trace one.",
+      "dependencies": "Mathlib supplies complex matrix positivity and trace under ComplexOrder, and Fin 3 indexes the family.",
+      "hypotheses": "Positivity and trace one are required simultaneously for each member of the same family.",
+      "nonvacuity": "Three orthogonal Fourier basis vectors give three rank-one density matrices with the common uniform diagonal.",
+      "quantifiers": "One family of three matrices is chosen for a given probability vector, and both matrix conditions hold for every state index.",
+      "scope_and_credit": "Definition 1 and the density-operator definition on page 3 apply, including to mixed states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distinct-index antecedent excludes i=j, and the support criterion applies to rank-deficient states as well.",
+      "clause": "orthogonal-supports",
+      "conclusion": "The matrix family satisfies perfect distinguishability in the sense stated after Eq. (12).",
+      "definitions": "For Hermitian matrices A and B, ⟨Au,Bv⟩ equals ⟨u,ABv⟩, identifying orthogonal ranges with zero product.",
+      "dependencies": "The translation uses finite-dimensional complex inner products and Mathlib matrix multiplication.",
+      "hypotheses": "Positive semidefiniteness gives Hermiticity, so the orthogonal-support criterion translates to a zero matrix product.",
+      "nonvacuity": "The projections onto three different columns of the four-dimensional Fourier matrix have pairwise zero products.",
+      "quantifiers": "The pair condition ranges over all ordered pairs of distinct indices in the same three-state family.",
+      "scope_and_credit": "Page 4 states the pairwise support criterion for M states, and the target takes M equal to three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coordinate of p may vanish, and the matching diagonal entry then vanishes in every witness matrix.",
+      "clause": "common-diagonal",
+      "conclusion": "The same vector p is the classical version of each of the three states, as in Eq. (1) and the definition before Eq. (5).",
+      "definitions": "Matrix.diag gives the entry in the fixed basis, and the real part is the full numeric value for a Hermitian diagonal.",
+      "dependencies": "The target uses Matrix.diag and Complex.re to express diagonal entries in the real vector type.",
+      "hypotheses": "Hermiticity follows from positivity of each witness matrix, so its diagonal entries are real.",
+      "nonvacuity": "The Fourier basis witnesses all share the constant diagonal, since every entry has squared modulus one quarter.",
+      "quantifiers": "Every state index i and every coordinate k of the fixed basis satisfy the same diagonal prescription for p.",
+      "scope_and_credit": "The preferred-basis classical version is defined by the authors on pages 1 and 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each centre has one zero coordinate, and the other three coordinates sum to one.",
+      "clause": "face-centres",
+      "conclusion": "These are the four vertices f of the bounding tetrahedron used in Eq. (30) on page 6.",
+      "definitions": "The face centre opposite coordinate j has zero there and one third at the three other coordinates.",
+      "dependencies": "The noncomputable modifier permits the real division used in the coordinate formula while preserving its definition.",
+      "hypotheses": "The four coordinate labels may be translated between the text convention and the zero-based Fin 4 convention.",
+      "nonvacuity": "The four centres are distinct because the location of the unique zero determines j.",
+      "quantifiers": "For every face index j the definition specifies the value for every coordinate index k.",
+      "scope_and_credit": "Page 6 and Appendix C.1 name the last-zero point the first centre. Figure 2(a) labels it the fourth centre and uses the zero-coordinate labelling adopted in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal point quantifier includes vertices, edges and any other point admitted by the region definition.",
+      "clause": "single-permutation",
+      "conclusion": "The conjecture is the inclusion from the region into the image of the product map for one fixed labelling.",
+      "definitions": "Equiv.Perm reindexes the entire family of four face centres and specifies their roles in Eq. (30).",
+      "dependencies": "Simultaneously permuting the basis coordinates of all three matrices by permutation conjugation preserves region membership.",
+      "hypotheses": "The implication applies whenever p has the simplex and density-matrix witnesses specified by region membership.",
+      "nonvacuity": "The region contains the uniform distribution and, by the result after Eq. (35), every edge of the bounding tetrahedron.",
+      "quantifiers": "Choose one permutation for the whole region, then test every p, and choose the two real parameters for that p.",
+      "scope_and_credit": "The source uses fixed labels. Coordinate symmetry identifies its fixed-label claim with the existence of one global labelling, and the written edge result defeats every choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are included. For example, a=b=1 selects the first face centre and a=b=0 selects the fourth.",
+      "clause": "closed-interval-product-form",
+      "conclusion": "The vector identity is the necessity assertion of Eq. (30), with plain vector f notation and indices shifted by one.",
+      "definitions": "The coefficients in order are ab, a(1−b), (1−a)b and (1−a)(1−b). Addition and scalar multiplication are pointwise.",
+      "dependencies": "Pointwise real operations use the four labelled centre vectors, with vector equality expressing all coordinates at once.",
+      "hypotheses": "Both intervals are closed by four weak inequalities. Each coefficient multiplies the face centre in the corresponding slot.",
+      "nonvacuity": "The choice a=b=1/2 gives the uniform vector, which has a three-state Fourier witness for region membership.",
+      "quantifiers": "The two real parameters may vary with p, and the vector equality then holds simultaneously in all four coordinates.",
+      "scope_and_credit": "The authors’ edge result after Eq. (35) refutes the necessity claim of Eq. (30). The converse inclusion associated with Figure 2(c) remains a distinct question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3fd33bdf2851f3c80f2e64e708d87f8e89d605612b2fb6fa4cba77bdccefb99a",
+  "repository": "lean4human/L4H-20261209-180108-1C24-KorzekwaThreeDistinguishabilityProductForm",
+  "reviewer_operation": "site-review-Gvb7rIy13095DIN-Yt1xHLnnnfKiLMersF4pBO65lvY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven excerpts from the revision 8 manuscript cover the probability simplex, three arbitrary-rank density matrices, perfect distinguishability, common classical diagonal, face centres, one global ordering and the product equality with closed parameter bounds. Equation (1), Definition 1, the diagonal convention before Eq. (5) and the support criterion after Eq. (12) give the definitions. Equation (30) supplies the necessary inclusion and its numerical origin. The revision 8 source attribution credits the same paper with the written refutation. For any fixed ordering, the midpoint of the face centres in product slots one and four is on one of the six edges of the bounding tetrahedron. The result after Eq. (35) puts that edge in the region. If the point has barycentric weights w, then its coordinate at the zero of slot j is (1 − w_j)/3, so its unique weights in slot order are (1/2, 0, 0, 1/2). Every quadruple in Eq. (30) satisfies w_1 w_4 = w_2 w_3. At that midpoint the products are 1/4 and 0. The argument applies to every fixed ordering, with the edge chosen after the ordering. The pinned Trureturing result supplies the separate formal refutation with a single witness for all orderings. Product sufficiency is a separate question.",
+  "source_digest": "f6434d433f4e42036839401342080b4ff59034444882909e913f337a0e2ca539",
+  "target_id": "proposition"
+}
