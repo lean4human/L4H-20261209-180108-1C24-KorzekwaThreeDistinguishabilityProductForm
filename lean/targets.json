@@ -24,6 +24,30 @@
           "value": "这个区域刻画哪些四结果概率分布能对应三个经典统计相同而可完美区分的量子编码。式 (30) 考察两个实参数能否表示所有这类分布。"
         }
       },
+      "review": {
+        "boundary_cases": "The simplex and parameter intervals include their boundaries. The density matrices may be singular. The universal point quantifier includes every edge of the bounding tetrahedron, including the midpoints used in the written refutation.",
+        "correspondence": {
+          "conclusion": "For one common ordering of the four face centres, every point in the region is required to admit the four ordered coefficients of Eq. (30) from two parameters in the closed unit interval.",
+          "correspondence": "The manuscript and Lean index each centre by its zero coordinate, as in Fig. 2(a). Permuting the four basis coordinates permutes these centres and preserves region membership by simultaneous permutation conjugation. Hence the fixed ordering used by the paper and existence of one ordering for the entire region give equivalent necessity assertions.",
+          "definitions": "§ I, pp. 1–2, Eq. (1) and Definition 1. § II, p. 3, density operators and the classical diagonal before Eq. (5), and p. 4, the pairwise orthogonal-support criterion after Eq. (12).",
+          "hypotheses": "In dimension four, the region requires three positive semidefinite complex trace-one matrices that have pairwise zero products and the same probability vector as their diagonal in one fixed basis. The matrices have arbitrary rank.",
+          "reviewer": "site-review-Gvb7rIy13095DIN-Yt1xHLnnnfKiLMersF4pBO65lvY",
+          "scope": "The frozen proposition states the necessity inclusion of the region in the product image. The reverse inclusion associated with Fig. 2(c) and Appendix C is a separately recorded question. The authors’ edge result supplies the written refutation of necessity.",
+          "source_statement": "§ III.B, p. 6, Eq. (30), archived text lines 431–456. The paper proposes the inclusion from the region into the product family on numerical evidence."
+        },
+        "dependencies": "The frozen proposition uses Mathlib and its real order, finite sums, complex positive semidefiniteness, trace, matrix multiplication, diagonal and pointwise vector operations. The face-centre definition uses real division under the noncomputable modifier. The pinned Trureturing declaration supplies the separate formal refutation.",
+        "domains": "Distributions are real functions on four indices. A witness consists of three complex four-by-four density matrices. The two real parameters each range over the entire closed unit interval.",
+        "evidence": {
+          "audit_sha256": "bbba7ebceae03f69b3d14719ddcea8cecba574ea56809a17cedb0cc451d52ae9",
+          "owner_pull_request": 2,
+          "proposal_sha256": "3fd33bdf2851f3c80f2e64e708d87f8e89d605612b2fb6fa4cba77bdccefb99a"
+        },
+        "nonvacuity": "Three orthogonal Fourier columns in dimension four yield the uniform distribution. Fourier columns on any three-coordinate support yield the corresponding face centre. The application after Eq. (35) gives witnesses along every tetrahedral edge.",
+        "preparer": "site-publication-9bbad5be782504a08bbb2f3c32c0f3001d83c2ca",
+        "reviewer": "site-review-Gvb7rIy13095DIN-Yt1xHLnnnfKiLMersF4pBO65lvY",
+        "source_sha256": "f6434d433f4e42036839401342080b4ff59034444882909e913f337a0e2ca539",
+        "target_digest": "1a0cf4fc1caa0c4b9e55ac799d8e97467952b25a63a4cb41d8997074cb129f7a"
+      },
       "source": {
         "authors": [
           "Kamil Korzekwa",
@@ -37,7 +61,7 @@
         "revision": "9bbad5be782504a08bbb2f3c32c0f3001d83c2ca",
         "sha256": "f6434d433f4e42036839401342080b4ff59034444882909e913f337a0e2ca539"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1a0cf4fc1caa0c4b9e55ac799d8e97467952b25a63a4cb41d8997074cb129f7a"
     }
   }
